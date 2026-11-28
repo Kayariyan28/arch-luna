@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arch-luna/feedback/1.0",
+  "title": "Feedback record (one line of factory/feedback/ledger.jsonl)",
+  "type": "object",
+  "required": ["id", "ts", "category", "text"],
+  "properties": {
+    "id": { "type": "string" },
+    "ts": { "type": "string", "format": "date-time" },
+    "project": { "type": "string" },
+    "category": { "enum": ["style", "geometry", "layout", "drawing", "standards", "alternatives", "site", "ui", "reference"] },
+    "target": { "type": "string", "description": "entity id or style key the feedback is about, e.g. L1/f12, style:blush-section" },
+    "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "text": { "type": "string" },
+    "proposal": { "type": "object", "description": "Optional machine-applicable change, e.g. {\"tokens.styles.blush-section.poche\":\"#CF9A8F\"} or {\"rules.corridor.min\":1.0}" },
+    "status": { "enum": ["new", "promoted", "applied", "rejected"], "default": "new" },
+    "source": { "enum": ["artifact", "chat", "cli", "agent"] }
+  }
+}

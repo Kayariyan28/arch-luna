@@ -1,0 +1,13 @@
+# Reference images are distilled into written recipes and never committed
+factory/references/
+references/
+*.webp
+**/reference*/*.png
+**/reference*/*.jpg
+
+# Build and local artefacts
+dist/*.artifact.html
+node_modules/
+.DS_Store
+*.log
+.claude/settings.local.json

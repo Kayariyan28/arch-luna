@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "arch-luna/project/1.0",
+  "title": "Arch Luna Model (ALM) project",
+  "description": "Canonical parametric building model. Units: metres. Plan coords [x,y]: x right, y down the sheet. Elevations: metres above ±0.000.",
+  "type": "object",
+  "required": ["schema", "meta", "site", "levels"],
+  "$defs": {
+    "pt": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "poly": { "type": "array", "items": { "$ref": "#/$defs/pt" }, "minItems": 3 },
+    "wall": {
+      "type": "object", "required": ["id", "a", "b"],
+      "properties": {
+        "id": { "type": "string" }, "a": { "$ref": "#/$defs/pt" }, "b": { "$ref": "#/$defs/pt" },
+        "t": { "type": "number", "default": 0.15 }, "h": { "type": ["number", "null"] }, "z0": { "type": "number", "default": 0 },
+        "type": { "enum": ["exterior", "interior", "partition", "glass", "parapet", "low", "screen", "curtain"] },
+        "material": { "enum": ["brick", "concrete", "plaster", "timber", "glass", "screen", "steel", "render"] }
+      }
+    },
+    "opening": {
+      "type": "object", "required": ["id", "wall", "type", "at", "w"],
+      "properties": {
+        "id": { "type": "string" }, "wall": { "type": "string" },
+        "type": { "enum": ["door", "double", "sliding", "window", "glazing", "opening", "lattice"] },
+        "at": { "type": "number", "description": "distance from wall.a to opening centre" },
+        "w": { "type": "number" }, "h": { "type": "number" }, "sill": { "type": "number" },
+        "swing": { "enum": ["left", "right", "left-out", "right-out"] }, "tag": { "type": "string" }
+      }
+    },
+    "room": {
+      "type": "object", "required": ["id", "name", "polygon"],
+      "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "no": { "type": "string" },
+        "use": { "type": "string", "description": "bedroom|living|kitchen|bath|wc|office|dining|cafe|gallery|store|circulation|outdoor|retail" },
+        "zone": { "enum": ["public", "private", "service", "circulation", "outdoor"] },
+        "finish": { "enum": ["timber", "tile", "concrete", "carpet", "grass", "deck", "stone", "tatami", "earth"] },
+        "polygon": { "$ref": "#/$defs/poly" }, "group": { "type": "string" }
+      }
+    },
+    "item": {
+      "type": "object", "required": ["type", "x", "y"],
+      "properties": { "id": { "type": "string" }, "type": { "type": "string" }, "x": { "type": "number" }, "y": { "type": "number" }, "rot": { "type": "number" }, "w": { "type": "number" }, "d": { "type": "number" }, "h": { "type": "number" }, "label": { "type": "string" } }
+    },
+    "stair": {
+      "type": "object", "required": ["id", "type", "x", "y"],
+      "properties": { "id": { "type": "string" }, "type": { "enum": ["spiral", "straight"] }, "x": { "type": "number" }, "y": { "type": "number" }, "r": { "type": "number" }, "w": { "type": "number" }, "len": { "type": "number" }, "rot": { "type": "number" }, "risers": { "type": "integer" }, "start": { "type": "number" }, "sweep": { "type": "number" }, "to": { "type": "string" } }
+    }
+  },
+  "properties": {
+    "schema": { "const": "arch-luna/1.0" },
+    "meta": {
+      "type": "object", "required": ["name"],
+      "properties": {
+        "name": { "type": "string" }, "subtitle": { "type": "string" }, "code": { "type": "string" }, "client": { "type": "string" },
+        "architect": { "type": "string" }, "date": { "type": "string" }, "revision": { "type": "string" }, "scale": { "type": "string" },
+        "description": { "type": "string" }, "assumptions": { "type": "array", "items": { "type": "string" } }, "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "site": {
+      "type": "object",
+      "properties": {
+        "location": { "type": "object", "properties": { "name": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "timezone": { "type": "number" } } },
+        "northAngle": { "type": "number" }, "boundary": { "$ref": "#/$defs/poly" },
+        "climate": { "type": "object" }, "regulation": { "type": "array" }, "drivers": { "type": "array" }, "sources": { "type": "array" }, "vernacular": { "type": "array" },
+        "context": { "type": "array", "items": { "type": "object", "properties": { "type": { "enum": ["building", "street", "tree", "person"] } } } }
+      }
+    },
+    "grid": { "type": "object", "properties": { "x": { "type": "array" }, "y": { "type": "array" } } },
+    "levels": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "name", "elevation", "height"],
+        "properties": {
+          "id": { "type": "string" }, "name": { "type": "string" }, "use": { "type": "string" },
+          "elevation": { "type": "number" }, "height": { "type": "number" }, "slab": { "type": "number" },
+          "outline": { "$ref": "#/$defs/poly" }, "voids": { "type": "array", "items": { "$ref": "#/$defs/poly" } },
+          "walls": { "type": "array", "items": { "$ref": "#/$defs/wall" } },
+          "openings": { "type": "array", "items": { "$ref": "#/$defs/opening" } },
+          "rooms": { "type": "array", "items": { "$ref": "#/$defs/room" } },
+          "furniture": { "type": "array", "items": { "$ref": "#/$defs/item" } },
+          "stairs": { "type": "array", "items": { "$ref": "#/$defs/stair" } },
+          "people": { "type": "array" }, "circulation": { "type": "array" }, "flags": { "type": "array" }
+        }
+      }
+    },
+    "roofs": { "type": "array", "items": { "type": "object", "properties": { "type": { "enum": ["gable", "hip", "shed", "flat"] }, "rect": { "type": "array" }, "base": { "type": "number" }, "pitch": { "type": "number" }, "ridge": { "enum": ["x", "y"] }, "overhang": { "type": "number" }, "parapet": { "type": "number" }, "material": { "type": "string" } } } },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "level", "options"],
+        "properties": {
+          "id": { "type": "string" }, "title": { "type": "string" }, "level": { "type": "string" }, "room": { "type": "string" }, "active": { "type": "string" }, "recommended": { "type": "string" }, "rationale": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "object", "required": ["id", "name"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "summary": { "type": "string" }, "roomName": { "type": "string" }, "roomUse": { "type": "string" }, "finish": { "type": "string" }, "scores": { "type": "object" }, "furniture": { "type": "array" }, "walls": { "type": "array" }, "openings": { "type": "array" }, "people": { "type": "array" } } } }
+        }
+      }
+    },
+    "annotations": { "type": "array", "items": { "type": "object", "properties": { "n": { "type": "integer" }, "title": { "type": "string" }, "body": { "type": "string" }, "level": { "type": "string" }, "at": { "type": "array" } } } },
+    "view": { "type": "object", "description": "Default view state: style, camera preset, cut, explode, layers" }
+  }
+}

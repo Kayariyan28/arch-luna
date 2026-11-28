@@ -1,0 +1,23 @@
+{
+  "name": "arch-luna-concept-to-model",
+  "version": "1.0.0",
+  "about": "Stage graph for any orchestrator (LangGraph nodes, CrewAI tasks, Temporal activities, Claude subagents). Each stage names its skill, inputs, outputs and gate. Stages 02 and 03 can run in parallel after 01.",
+  "artifacts": {
+    "brief": "user text, uploaded plan image/PDF/DXF, references",
+    "project": "factory/projects/<code>/project.json (schema factory/schemas/project.schema.json)",
+    "siteNotes": "factory/projects/<code>/site-analysis.md",
+    "viewer": "dist/<code>.html",
+    "feedback": "factory/feedback/ledger.jsonl"
+  },
+  "stages": [
+    { "id": "01-intake", "skill": "arch-plan-intake", "needs": [], "in": ["brief"], "out": ["project (levels, walls, openings, rooms)"], "gate": "archluna_validate → structure == []" },
+    { "id": "02-site", "skill": "arch-site-research", "needs": ["01-intake"], "in": ["project.site.location", "web search"], "out": ["project.site.{climate,regulation,context,drivers,sources}", "siteNotes"], "gate": "every regulation row has source + confidence" },
+    { "id": "03-program", "skill": "arch-space-programming", "needs": ["01-intake"], "in": ["brief", "knowledge/03"], "out": ["room uses, zones, finishes, target capacities"], "gate": "no ROOM_MIN_AREA errors" },
+    { "id": "04-model", "skill": "arch-iso-modeling", "needs": ["02-site", "03-program"], "in": ["project"], "out": ["stairs, voids, roofs, context, grid, annotations, view"], "gate": "archluna_validate ok" },
+    { "id": "05-interiors", "skill": "arch-interior-layout", "needs": ["04-model"], "in": ["project", "knowledge/06-07"], "out": ["furniture, people, circulation, flags"], "gate": "no FURN_OVERLAP / FURN_WALL_CLASH" },
+    { "id": "06-options", "skill": "arch-design-alternatives", "needs": ["05-interiors"], "in": ["project", "site drivers"], "out": ["alternatives[] with 2–4 options, scores, recommended, rationale"], "gate": "each option validated; issues explained in rationale" },
+    { "id": "07-style", "skill": "arch-design-system", "needs": [], "in": ["reference images"], "out": ["tokens.json styles", "reference-analysis rows"], "gate": "required tokens present" },
+    { "id": "08-drawings", "skill": "arch-drawing-set", "needs": ["06-options", "07-style"], "in": ["project", "tokens"], "out": ["viewer (axo, plans, section, schedules)"], "gate": "knowledge/01 §8 checklist" },
+    { "id": "09-learn", "skill": "arch-knowledge-factory", "needs": ["08-drawings"], "in": ["viewer feedback (shared store or JSONL)", "chat feedback"], "out": ["ledger, rules.json, tokens.json, skill edits"], "gate": "every applied change logged with why + source" }
+  ]
+}

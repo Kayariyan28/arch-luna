@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "about": "Checker thresholds (metres / m²). Defaults from knowledge/03. The knowledge factory edits these when feedback is promoted to a rule; every change keeps a `why` and `source` in learned[].",
+  "corridor": { "min": 0.9, "public": 1.2 },
+  "door": { "minWidth": 0.8, "entranceMin": 0.85, "minHeight": 2.0, "pierMin": 0.1 },
+  "stair": { "riserMax": 0.19, "riserMaxPublic": 0.18, "treadMin": 0.25, "blondelMin": 0.6, "blondelMax": 0.65, "widthMin": 0.8, "widthPublic": 1.1, "spiralDiaMin": 1.4, "spiralTreadMin": 0.19 },
+  "rooms": {
+    "bedroom": { "minArea": 7.5, "minSide": 2.15 },
+    "living": { "minArea": 13, "minSide": 3.0 },
+    "kitchen": { "minArea": 6, "minSide": 1.8 },
+    "bath": { "minArea": 2.5, "minSide": 1.2 },
+    "wc": { "minArea": 1.2, "minSide": 0.8 },
+    "office": { "minArea": 6, "minSide": 2.1 },
+    "dining": { "minArea": 8, "minSide": 2.4 },
+    "cafe": { "minArea": 12, "minSide": 3.0 }
+  },
+  "furniture": { "overlapTolerance": 0.02, "wallTolerance": 0.03, "checkClearance": true },
+  "daylight": { "habitableRatio": 0.142, "habitableUses": ["bedroom", "living", "office", "dining", "cafe", "gallery"] },
+  "occupancy": { "cafe": 1.4, "dining": 1.4, "office": 9.3, "gallery": 3.0, "living": 18.6, "bedroom": 18.6, "assemblyTwoExits": 49 },
+  "heightLimit": null,
+  "learned": []
+}

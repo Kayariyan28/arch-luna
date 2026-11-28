@@ -1,0 +1,45 @@
+{
+  "about": "Arch Luna tool definitions in JSON-Schema function-calling form. Usable as OpenAI/Anthropic tool specs, LangGraph/CrewAI tools, or via the MCP server (orchestrator/mcp-server.mjs). Paths are relative to the package root or absolute.",
+  "tools": [
+    {
+      "name": "archluna_skill",
+      "description": "Load a skill's instructions (SKILL.md). Start with name=arch-luna for the full pipeline; the others are arch-plan-intake, arch-site-research, arch-space-programming, arch-iso-modeling, arch-interior-layout, arch-design-alternatives, arch-drawing-set, arch-design-system, arch-knowledge-factory.",
+      "parameters": { "type": "object", "properties": { "name": { "type": "string" } }, "required": ["name"] }
+    },
+    {
+      "name": "archluna_knowledge",
+      "description": "Read the factory's knowledge base. Leave topic empty to list files; pass a fragment like 'drawing', 'standards', 'site', 'intake', 'alternatives', 'furniture', 'structure', 'projection'.",
+      "parameters": { "type": "object", "properties": { "topic": { "type": "string" } } }
+    },
+    {
+      "name": "archluna_new_project",
+      "description": "Scaffold factory/projects/<code>/project.json with a valid starter model to edit.",
+      "parameters": { "type": "object", "properties": { "code": { "type": "string" }, "name": { "type": "string" } }, "required": ["code"] }
+    },
+    {
+      "name": "archluna_validate",
+      "description": "Validate a project.json: schema essentials plus architectural checks (room sizes, doors, stairs, furniture clashes and clearances, daylight, occupancy and egress, height). Also reports issues per design option. ok=false means errors remain.",
+      "parameters": { "type": "object", "properties": { "project": { "type": "string" }, "active": { "type": "object", "description": "Option overrides, e.g. {\"G1\":\"B\"}" } }, "required": ["project"] }
+    },
+    {
+      "name": "archluna_build",
+      "description": "Compile the interactive engine with a project, the current design tokens and rules into one self-contained HTML file (axo, plan sheets, section, schedules, options, site, factory). fragment=true emits a body-only page for claude.ai artifacts.",
+      "parameters": { "type": "object", "properties": { "project": { "type": "string" }, "out": { "type": "string" }, "style": { "type": "string" }, "fragment": { "type": "boolean" } }, "required": ["project"] }
+    },
+    {
+      "name": "archluna_list_styles",
+      "description": "List the drawing styles in the design system with their reference provenance.",
+      "parameters": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "archluna_add_style",
+      "description": "Add or replace drawing styles from a JSON file ({key:{tokens…}} or {styles:{…}}). Required tokens: bg, faceTop, faceA, faceB, edge, edgeCut, poche, accent, label.",
+      "parameters": { "type": "object", "properties": { "file": { "type": "string" } }, "required": ["file"] }
+    },
+    {
+      "name": "archluna_ingest_feedback",
+      "description": "Append feedback records (JSONL or JSON array, schema factory/schemas/feedback.schema.json) to the ledger. With apply=true, machine proposals ({\"rules.x.y\": v} or {\"tokens.styles.k.t\": v}) are written into rules.json/tokens.json and logged under rules.learned. Records without proposals come back as needsAgentReview.",
+      "parameters": { "type": "object", "properties": { "file": { "type": "string" }, "apply": { "type": "boolean" } }, "required": ["file"] }
+    }
+  ]
+}
