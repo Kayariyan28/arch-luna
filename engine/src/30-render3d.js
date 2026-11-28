@@ -169,7 +169,7 @@ R.build3d = function build3d() {
   // sun & shadows
   const sunOn = st.shadow || S.sun.on;
   if (sunOn) {
-    const sp = sunPosition(); const sh = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: st.shadow ? 0.2 : 0.26, color: new THREE.Color(st.shadow ? '#000000' : mix(st.poche, '#000000', 0.35)) }));
+    const sp = sunPosition(); const sh = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: st.shadowOpacity ?? (st.shadow ? 0.2 : 0.26), color: new THREE.Color(st.shadowColor || (st.shadow ? '#000000' : mix(st.poche, '#000000', 0.35))) }));
     sh.rotation.x = -Math.PI / 2; sh.position.set(4, -0.05, 10); sh.receiveShadow = true; g.add(sh);
     if (sp.el > 0) {
       const dl = new THREE.DirectionalLight(0xffffff, 1); const dir = sunDir3(sp); dl.position.set(4 + dir.x * 60, dir.y * 60, 10 + dir.z * 60); dl.target.position.set(4, 0, 10); dl.castShadow = true;
@@ -186,7 +186,7 @@ R.build3d = function build3d() {
 
 function modelBox() { const b = new THREE.Box3(); for (const m of V3.pick) { m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox); } if (b.isEmpty()) b.set(new THREE.Vector3(0, 0, 0), new THREE.Vector3(10, 10, 10)); return b; }
 function setCamera(name, animate = true) {
-  const p = PRESETS[name] || PRESETS['iso-sw']; S.view.camera = name;
+  const p = typeof name === 'object' ? name : (PRESETS[name] || PRESETS['iso-sw']); if (typeof name === 'string') S.view.camera = name;
   const box = modelBox(); const ctr = box.getCenter(new THREE.Vector3());
   const hl = Math.hypot(p.d[0], p.d[1]) || 1, el = p.el * deg; const dir = new THREE.Vector3(p.d[0] / hl * Math.cos(el), Math.sin(el), p.d[1] / hl * Math.cos(el));
   const pos = ctr.clone().add(dir.clone().multiplyScalar(300));
@@ -194,13 +194,15 @@ function setCamera(name, animate = true) {
   // fit: project box corners onto camera basis
   const fwd = dir.clone().negate(), right = new THREE.Vector3().crossVectors(fwd, up).normalize(), upv = new THREE.Vector3().crossVectors(right, fwd).normalize();
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < 8; i++) { const c = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(ctr); const a = c.dot(right), b = c.dot(upv); x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }
-  const aspect = V3.w / V3.h, margin = 1.04; const hud = $('#hud'); const tilesH = (hud && !hud.hidden ? (hud.offsetHeight || 132) : 0) + 20; const topH = V3.w > 760 ? 150 : 90;
-  const hero = $('#titleBoard'); const wide = V3.w > 760; const heroW = wide && hero && !hero.hidden ? Math.min(V3.w * 0.3, 300) : 0; const cardW = S.tab === 'axo' && V3.w > 1100 && S.view.layers.annotations ? 250 : 0;
+  const aspect = V3.w / V3.h, margin = 1.04; const hud = $('#hud'); const film = document.body.classList.contains('film'); const tilesH = film ? 0 : (hud && !hud.hidden ? (hud.offsetHeight || 132) : 0) + 20; const topH = film ? 0 : V3.w > 760 ? 150 : 90;
+  const hero = $('#titleBoard'); const wide = V3.w > 760 && !film; const heroW = wide && hero && !hero.hidden ? Math.min(V3.w * 0.3, 300) : 0; const cardW = !film && S.tab === 'axo' && V3.w > 1100 && S.view.layers.annotations ? 250 : 0;
   const freeW = Math.max(0.4, (V3.w - heroW * 0.4 - cardW) / V3.w), freeH = Math.max(0.35, (V3.h - tilesH - topH) / V3.h);
-  const zoom = Math.min((cam.right - cam.left) * freeW / ((x1 - x0) * margin), (cam.top - cam.bottom) * freeH / ((y1 - y0) * margin));
+  let zoom = Math.min((cam.right - cam.left) * freeW / ((x1 - x0) * margin), (cam.top - cam.bottom) * freeH / ((y1 - y0) * margin));
   const unitPx = V3.h / ((cam.top - cam.bottom) / zoom); const lift = (tilesH - topH) / 2 / unitPx; const slide = (heroW * 0.55 - cardW) / 2 / unitPx;
   const off = right.clone().multiplyScalar((x0 + x1) / 2 - slide).add(upv.clone().multiplyScalar((y0 + y1) / 2 - lift)); const tgt = ctr.clone().add(off); pos.add(off);
   cam.up.copy(up); void aspect;
+  if (S.zoomMul && typeof name === 'string') zoom *= S.zoomMul;
+  V3.lastFit = { zoom, tgt: tgt.clone(), pos: pos.clone() };
   if (animate) V3.anim = { t0: performance.now(), dur: 420, p0: cam.position.clone(), p1: pos, q0: V3.controls.target.clone(), q1: tgt, z0: cam.zoom, z1: zoom };
   else { cam.position.copy(pos); V3.controls.target.copy(tgt); cam.zoom = zoom; cam.updateProjectionMatrix(); }
   V3.dirty = true;

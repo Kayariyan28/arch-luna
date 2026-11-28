@@ -6,6 +6,7 @@ Every Arch Luna drawing style is fully specified in words and numbers: colour to
 
 | Style | Use it for | View preset |
 |---|---|---|
+| [Supernova Wire](#supernova-wire) | Launch films, project pages, hero renders and night presentations. | `iso-sw` · cut +2.4 · explode 0 m |
 | [Carbon Console](#carbon-console) | Default presentation, dashboards, client portals, night-mode reviews. | `iso-sw` · cut +2.2 · explode 0 m |
 | [Blush Section](#blush-section) | Narrative presentation of mixed-use or residential sections. Competition boards. | `iso-sw` · cut off · explode 0 m · section x@2.6 |
 | [Exploded Mono](#exploded-mono) | Restaurants, retail, multi-level programmes, wayfinding studies. | `iso-sw` · cut +2.4 · explode 4.5 m |
@@ -19,6 +20,47 @@ Every Arch Luna drawing style is fully specified in words and numbers: colour to
 | [Mass Noir](#mass-noir) | Campus and masterplan diagrams, civic buildings in context. | `iso-sw` · cut +3 · explode 0 m |
 | [Blue Accent](#blue-accent) | Explaining an intervention (a curtain, a bed niche, a joinery piece) in a small flat. | `plano` · cut +2 · explode 0 m |
 | [Signal Iso](#signal-iso) | Lobbies, reception areas, signage and branded interiors. | `iso-se` · cut +3 · explode 0 m |
+
+## Supernova Wire
+<a id="supernova-wire"></a>
+
+**Key** `supernova-wire` · **Specimen** `docs/images/style-supernova-wire.png`
+
+> A product-launch wireframe: the building as a precise white line object on a dark stage, with the one yellow signal on every cut.
+
+- **Use it for.** Launch films, project pages, hero renders and night presentations.
+- **Composition.** Large object filling 60–75% of the frame on a near-black ground with faint topographic contours. Short serif-italic verbs ('Tracing', 'Slicing') on thin white leader lines with tick ends name what is happening. A dotted rectangle frames the working area. The title sits top-left in a light grotesk with one Supernova word.
+- **Linework.** Every edge in white hairline (0.9 px), dense: floor tiles, roof seams, furniture parts. Cut edges in Supernova at 1.8 px.
+- **Fills.** Faces nearly the ground colour (#121314 / #101112 / #0C0D0E) so the lines carry the form. Cut faces solid Supernova #F0F757. Glass a faint 10% grey-blue.
+- **Entourage.** White silhouettes. White line-drawn trees. Neighbours as dark masses with grey edges. Circulation as a dotted Supernova path.
+- **Type.** Grotesk (Space Grotesk or Inter) light for titles, mono caps in square brackets for labels ([ ABOUT ARCH LUNA ]), serif italic (IBM Plex Serif) for annotation verbs.
+- **Board layout.** Dark stage, a grey #2A2B2E info card with a bracketed mono label, nav and menu as a white list beside a black panel, and services as a 2×2 card grid with one black active card and arrow glyphs.
+- **Do.** Yellow only on cut faces, paths and one word; Keep labels on leader lines; Let the wireframe density show.
+- **Don't.** No glow or bloom; No second accent colour; No filled bright faces.
+
+| Role | Token | Value |
+|---|---|---|
+| Background / sky | bg / bg2 | `#0E0F10` / `#0E0F10` |
+| Ground + pattern | ground / groundPattern / groundInk | `#0E0F10` / `contours` / `#24262A` |
+| Faces top / light / dark | faceTop / faceA / faceB | `#121314` / `#101112` / `#0C0D0E` |
+| Edges beyond / cut | edge / edgeCut | `#E6E8EB` / `#F0F757` |
+| Line weight px (beyond / cut) | lw / lwCut | `0.9` / `1.8` |
+| Poché | poche | `#F0F757` |
+| Glass (opacity) | glass / glassOpacity | `#AEB6C0` / `0.1` |
+| Furniture fill / line | furniture / furnitureEdge | `#131416` / `#AEB2B8` |
+| Floors | floorMode | `tile` |
+| People | people | `#F4F4F4` |
+| Trees | treeMode / tree / treeEdge | `line` / `#0E0F10` / `#C9CCD1` |
+| Accent / circulation | accent / accent2 / circulation | `#F0F757` / `#F0F757` / `#F0F757` |
+| Labels | label / labelFont | `#F4F4F4` / `ui` |
+| Context | context / contextEdge | `#0E0F10` / `#34373C` |
+| Roof (lines) | roof / roofLines | `#121314` / `true` |
+
+View preset (`project.view`):
+
+```json
+{"style":"supernova-wire","camera":"iso-sw","cut":true,"cutHeight":2.4,"explode":0,"section":{"on":false},"layers":{"circulation":true,"labels":false,"flags":false,"annotations":false,"people":true,"trees":true,"context":true}}
+```
 
 ## Carbon Console
 <a id="carbon-console"></a>

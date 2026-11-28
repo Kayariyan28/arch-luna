@@ -1,6 +1,6 @@
 # Style Provenance (image-free)
 
-Arch Luna's styles were distilled from 19 reference boards. **The images are not stored in this package and are not needed.** Each board was translated into words, tokens and a view preset (see [STYLE-RECIPES.md](STYLE-RECIPES.md) and `tokens.json → styles.<key>.recipe`). This file records what each board taught, as a written description, so the reasoning stays auditable.
+Arch Luna's styles were distilled from 23 reference boards. **The images are not stored in this package and are not needed.** Each board was translated into words, tokens and a view preset (see [STYLE-RECIPES.md](STYLE-RECIPES.md) and `tokens.json → styles.<key>.recipe`). This file records what each board taught, as a written description, so the reasoning stays auditable.
 
 | ID | Board, as a written description | Drawing type | What it contributed | Style / capability |
 |---|---|---|---|---|
@@ -23,6 +23,10 @@ Arch Luna's styles were distilled from 19 reference boards. **The images are not
 | R17 | Product spec sheet: black panel on grey, thin rules, small captions | Spec layout | Hairline rules; small mono captions | UI panels, tables |
 | R18 | Analytics dashboard with metric tiles and contour lines | Data UI | Metric tiles; contour field | tiles, contour ground |
 | R19 | Dark enterprise dashboard on a monitor: grey coordinates over a 300-weight place name, purple paths on contour lines, filter strip ending in a blue button, square metric tiles, floating assistant panel | Product UI | The whole interface direction | **Interface chrome** (`ui` tokens) + `carbon-console` |
+| R20 | Studio site menu: a white list of large nav words with arrows, the active row inverted black, beside a black panel with a wordmark, address and a big © year | Product UI | List-plus-panel menu, inverted active row | Film end card, section nav |
+| R21 | Services page: a 2×2 grid of rounded grey cards with large grotesk words, the active card black with a ↗ arrow, others ↘, a plain list at the right | Product UI | Card grid with one active card and arrow glyphs | Options and capabilities grids |
+| R22 | Black page with a grainy monochrome landscape collage inside a dotted frame, thin white leader lines with tick ends, serif italic verbs ('Approaching', 'Tracing'), small black label boxes, X marks, a spaced italic chapter title | Annotated photo essay | Serif-italic annotation verbs on leaders, dotted frames, X marks | `supernova-wire` annotation grammar |
+| R23 | Product landing page: a white wireframe drone on near-black, a yellow-lime headline, a grey info card with a bracketed mono label, mono caps tagline and a lime X | Product site | White dense wireframe on dark, one lime accent, bracketed mono labels | `supernova-wire` |
 
 ## Shared grammar (true for every style)
 

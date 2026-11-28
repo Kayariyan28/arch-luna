@@ -119,6 +119,7 @@ async function connect() {
 function applyDeepLink() {
   let q; try { q = new URLSearchParams(location.search); } catch { return; } if (![...q.keys()].length) return;
   const v = S.view;
+  if (q.get('film') === '1') { document.body.classList.add('film'); S.film = true; }
   if (q.get('theme') === 'dark' || q.get('theme') === 'light') document.documentElement.dataset.theme = q.get('theme');
   if (q.get('style') && allStyles()[q.get('style')]) v.style = q.get('style');
   if (q.has('explode')) v.explode = +q.get('explode') || 0;
@@ -132,6 +133,9 @@ function applyDeepLink() {
   if (q.get('sun')) { const [m, h] = q.get('sun').split(':'); S.sun = { month: +m || 6, hour: +h || 14, on: true }; }
   if (q.get('select')) { const [kind, lv, id] = q.get('select').split(':'); S.sel = { kind, lv, id }; S.level = lv; }
   if (q.get('rtab')) S.rtab = q.get('rtab');
+  if (q.get('spin') === '1') { V3.controls.autoRotate = true; V3.controls.autoRotateSpeed = +(q.get('spinSpeed') || 0.55); }
+  if (q.get('nozoom') === '1') V3.controls.enableZoom = false;
+  if (q.get('zoom')) S.zoomMul = +q.get('zoom') || 1;
   if (q.get('recipe') === '1') { const rv = (ST().recipe || {}).view; if (rv) { if (rv.cut != null) v.cut = rv.cut; if (rv.cutHeight != null) v.cutHeight = rv.cutHeight; if (rv.explode != null) v.explode = rv.explode; v.section = Object.assign({}, v.section, rv.section || { on: false }); if (rv.layers) v.layers = Object.assign({}, v.layers, rv.layers); if (rv.camera) v.camera = rv.camera; } }
   const t = q.get('tab'); if (t && TABS.some(([k]) => k === t)) setTimeout(() => setTab(t), 50);
   if (q.get('assist') === '1') setTimeout(() => toggleAssist(), 400);
@@ -158,4 +162,15 @@ function boot() {
 }
 if (!globalThis.ClipperLib) console.warn('Clipper did not load: wall unions fall back to per-piece caps.');
 boot();
-globalThis.ArchLuna = { S, V3, setCamera, refresh, setView, setTab, derive };
+// Scripting API (film capture, orchestrators, tests): synchronous build + render, free camera.
+globalThis.ArchLuna = {
+  S, V3, setCamera, refresh, setView, setTab, derive, applyRecipe, allStyles,
+  build() { derive(); R.build3d(); },
+  edit(label, fn) { commit(label, fn); derive(); R.build3d(); if (S.tab === 'plan') R.plan(); R.panels(); },
+  select(sel) { select(sel); R.panels(); },
+  findFurn(lv, id) { const f = findEnt({ kind: 'furn', lv, id }); return f ? srcObj(f._src) : null; },
+  planSVG(level) { const prev = S.level; S.level = level; R.plan(); const s = planSVGString(); S.level = prev; return s; },
+  screen(x, y, z) { const v = new THREE.Vector3(x, z, y); return toScreen(v); },
+  render() { V3.renderer.render(V3.scene, V3.camera); updateLabels(); V3.dirty = false; },
+  cam(dx, dy, el, zoomMul = 1, pan = [0, 0, 0]) { setCamera({ d: [dx, dy], el }, false); const c = V3.camera; c.zoom *= zoomMul; c.position.x += pan[0]; c.position.y += pan[1]; c.position.z += pan[2]; V3.controls.target.x += pan[0]; V3.controls.target.y += pan[1]; V3.controls.target.z += pan[2]; c.lookAt(V3.controls.target); c.updateProjectionMatrix(); }
+};

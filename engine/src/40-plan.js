@@ -6,7 +6,7 @@ const ptsS = (poly) => poly.map(([x, y]) => x.toFixed(3) + ',' + y.toFixed(3)).j
 R.plan = function drawPlan() {
   const svg = $('#plan'); const st = ST(); const rp = S.rp; const lv = lvById(S.level); if (!lv) return;
   const li = levelIndex(rp, lv.id);
-  const paper = st.sky === 'clouds' ? mix(st.bg2, '#ffffff', 0.55) : (st.bg2 || st.bg), ink = st.edgeCut, thin = st.furnitureEdge || st.edge;
+  const paper = st.sky === 'clouds' ? mix(st.bg2, '#ffffff', 0.55) : (st.bg2 || st.bg), ink = st.planInk || st.edgeCut, thin = st.furnitureEdge || st.edge;
   const poche = Math.abs(lum(st.poche) - lum(paper)) < 0.12 ? ink : st.poche; const muted = mix(ink, paper, 0.55), faint = mix(ink, paper, 0.8);
   const font = { mono: "'IBM Plex Mono',monospace", display: "'Inter Tight',sans-serif", serif: "'IBM Plex Serif',serif", ui: "'IBM Plex Sans',sans-serif" }[st.labelFont] || "'IBM Plex Sans',sans-serif";
   const ob = AC.bbox(lv.outline); const win = { x0: ob.x0 - 4.6, y0: ob.y0 - 4.0, x1: ob.x1 + 3.2, y1: ob.y1 + 5.2 };

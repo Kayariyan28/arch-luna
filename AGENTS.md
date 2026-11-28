@@ -9,7 +9,7 @@ A **knowledge factory** plus an **engine** for concept-to-architecture modelling
 ```
 skills/                 10 SKILL.md files: the procedure (router + one per stage)
 factory/knowledge/      standards: drawing conventions, projection, space planning, site research, intake, options, furniture, structure
-factory/design-system/  tokens.json (19 references → 13 drawing styles + Carbon UI), DESIGN-SYSTEM.md, reference-analysis.md
+factory/design-system/  tokens.json (23 references → 14 drawing styles + Carbon UI), DESIGN-SYSTEM.md, reference-analysis.md
 factory/rules/          rules.json: checker thresholds, versioned, with a learned[] history
 factory/schemas/        project.schema.json (the model), feedback.schema.json
 factory/feedback/       ledger.jsonl: every piece of feedback ever received

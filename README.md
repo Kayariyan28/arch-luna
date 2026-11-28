@@ -145,7 +145,7 @@ Everything the system knows lives in plain files, so it is reviewable, diffable 
 |---|---|---|
 | Standards | [`factory/knowledge/`](factory/knowledge) | Drawing conventions (sheet anatomy, line weights, tags, dimensions, naming), axonometric projection, space-planning clearances, site-research protocol, plan intake, alternatives, furniture library, structure and materials |
 | Rules | [`factory/rules/rules.json`](factory/rules/rules.json) | Checker thresholds, versioned, with a `learned[]` history of every change: what changed, why and from which feedback |
-| Design system | [`factory/design-system/`](factory/design-system) | `tokens.json` (13 styles, each with a written recipe, plus interface tokens), the generated `STYLE-RECIPES.md`, `DESIGN-SYSTEM.md`, and the written provenance |
+| Design system | [`factory/design-system/`](factory/design-system) | `tokens.json` (14 styles, each with a written recipe, plus interface tokens), the generated `STYLE-RECIPES.md`, `DESIGN-SYSTEM.md`, and the written provenance |
 | Schemas | [`factory/schemas/`](factory/schemas) | `project.schema.json` (the building model) and `feedback.schema.json` |
 | Feedback | [`factory/feedback/ledger.jsonl`](factory/feedback) | Every piece of feedback received, with its status |
 | Projects | [`factory/projects/`](factory/projects) | One folder per project: model, site notes and an optional compose script |
@@ -154,7 +154,7 @@ Everything the system knows lives in plain files, so it is reviewable, diffable 
 
 ## The design system
 
-**No reference images are stored or required.** The 13 drawing styles were distilled from 19 reference boards. Each one is captured as a complete written recipe, so any agent using these skills reproduces the look from words and numbers alone. A recipe contains:
+**No reference images are stored or required.** The 14 drawing styles were distilled from 23 reference boards. Each one is captured as a complete written recipe, so any agent using these skills reproduces the look from words and numbers alone. A recipe contains:
 
 - **Tokens**: three face tones, edge colours and pixel weights for beyond and cut, poché, glass, floors, furniture, people, trees, ground pattern, accent, label font, context and roof.
 - **A view preset**: camera, horizontal cut, explode, vertical section and layers.
@@ -162,7 +162,7 @@ Everything the system knows lives in plain files, so it is reviewable, diffable 
 
 Every specimen below was rendered by the engine from its recipe alone:
 
-![All 13 drawing styles rendered from their written recipes](docs/images/styles-grid.png)
+![All 14 drawing styles rendered from their written recipes](docs/images/styles-grid.png)
 
 | Style | Use it for |
 |---|---|
@@ -179,6 +179,7 @@ Every specimen below was rendered by the engine from its recipe alone:
 | Mass Noir | Urban figure-ground and masterplans |
 | Blue Accent | Interior stories with one protagonist element |
 | Signal Iso | Wayfinding and branded interiors |
+| Supernova Wire | Launch films, project pages, hero renders and night presentations |
 
 Full specifications: [`STYLE-RECIPES.md`](factory/design-system/STYLE-RECIPES.md). To add a style from an image or a written description, follow the [`arch-design-system`](skills/arch-design-system/SKILL.md) skill. The image is distilled into a recipe and never committed (`.gitignore` enforces this). In the app, **Use this style's composition** applies a style's full view preset in one click.
 
@@ -213,6 +214,10 @@ A single self-contained HTML app compiled from [`engine/`](engine). It uses Thre
 **Exports**: model JSON, plan SVG, axo PNG, feedback JSONL and style JSON.
 
 **Deep links**: `?tab=plan&style=monograph&level=L1`, `?explode=4.5`, `?section=x:2.6`, `?recipe=1`, `?theme=dark`, `?select=furn:L2:f46`.
+
+**Embed and film mode**: `?film=1` hides every panel and leaves only the drawing, for embeds and video capture. Add `spin=1` (with `spinSpeed`) for a slow turntable, `nozoom=1` to stop the wheel from zooming a page that scrolls, `zoom=0.62` to frame the model smaller, and `layers=context:0,labels:0` to switch layers off. For example: `?film=1&style=supernova-wire&spin=1&nozoom=1&zoom=0.62&theme=dark`.
+
+**Scripting API**: `globalThis.ArchLuna` exposes the state and a synchronous build and render for capture scripts, orchestrators and tests: `build()`, `render()`, `cam(dx, dy, elevation, zoomMul, pan)`, `edit(label, fn)` (undoable), `select(sel)`, `findFurn(level, id)`, `planSVG(level)`, `screen(x, y, z)`, `applyRecipe`, `allStyles`, plus `S`, `V3`, `setView`, `setTab` and `derive`.
 
 **When published as a claude.ai artifact**, the app can also use a shared database (model edits, feedback, styles), viewer downloads, and an in-page model call for the assistant. Run outside claude.ai, everything else works and the assistant shows a fallback message.
 
