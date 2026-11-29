@@ -264,7 +264,8 @@ a{color:var(--link)}
   .callout,.legendbar{display:none}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile:nth-child(n+3){display:none}
 }
-body.film .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body.film{overflow:hidden}
+body.film .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100vh;height:100dvh}
 body.film :is(.bar,.strip,.left,.right,#hud,#toolbar,#titleBoard,#legendbar,.callout,#assist){display:none!important}
 body.film .stage{grid-column:1;grid-row:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
